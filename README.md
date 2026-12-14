@@ -62,7 +62,20 @@ The following two figures come from earlier studies of 316L–CuCrZr mixtures. T
 
 ## 📊 Signal Processing and Analysis
 
-The fast Fourier transform (FFT) shows how signal amplitude varies with frequency. The short-time Fourier transform (STFT) and wavelet transforms show how frequency content changes during a scan track. The scripts also generate waterfall plots and compare energy across frequency bands.
+[figures.py](Statistical%20Analysis/figures.py) recreates the repository plots associated with manuscript Figures 2–4 from the saved feature arrays. Run the following commands from the repository root.
+
+```sh
+python -m pip install numpy pandas matplotlib "seaborn>=0.13" scipy
+python "Statistical Analysis/figures.py"
+```
+
+The script writes three PNGs to `Statistical Analysis/Reproduced/` and leaves the archived plots unchanged.
+
+> **Reproducibility note.** The script preserves the original plotting selections and labels for comparison. The following discrepancies need review before interpreting the plots.
+>
+> - **Figure 2 (RMS density).** Column 3 is the maximum plus the absolute minimum. RMS is in column 4 (zero-based indexing).
+> - **Figure 3 (skewness violin).** Column 6 is sample variance. Skewness is in column 7. The archived violin distribution differs from the manuscript, so this is not an exact reproduction.
+> - **Figure 4 (spectral energy).** The archived values match five 125 kHz bands from 0 to 625 kHz. The figure labels show five 150 kHz bands from 0 to 750 kHz. The original log transform adds 1e-6 to each value before taking the logarithm.
 
 ### Analysis Workflow
 
@@ -72,10 +85,8 @@ flowchart LR
     A["Record AE<br/>during LPBF"] --> B["Isolate scan tracks<br/>using the laser trigger"]
     B --> C["Time-domain<br/>features"]
     B --> D["Frequency-domain<br/>features"]
-    B --> E["Time-frequency<br/>plots"]
     C --> F["Compare the<br/>two mixtures"]
     D --> F
-    E --> F
     F --> G["Relate AE signals<br/>to ferrite fractions<br/>from diffraction"]
 
     classDef level1 fill:#dbeafe,stroke:#2563eb,color:#000,font-size:20px,font-weight:bold
@@ -85,7 +96,7 @@ flowchart LR
     classDef level5 fill:#ede9fe,stroke:#7c3aed,color:#000,font-size:20px,font-weight:bold
     class A level1
     class B level2
-    class C,D,E level3
+    class C,D level3
     class F level4
     class G level5
     linkStyle default stroke:#000000,stroke-width:3px
@@ -96,10 +107,9 @@ flowchart LR
 | Folder | Contents |
 |---|---|
 | [Data/](Data/) | Acoustic emission waveforms and their material labels, stored as NumPy arrays. |
-| [Features/](Features/) | Python scripts for plotting frequency spectra, spectrograms, wavelet transforms and waterfall plots. |
-| [Features/Visualization/](Features/Visualization/) | Example plots for the 316L–50Cu and 316L–60Cu mixtures. |
-| [Statistical Analysis/](Statistical%20Analysis/) | Scripts for extracting time-domain and frequency-domain features, comparing energy across frequency bands and visualising results. |
-| [Statistical Analysis/Utils/](Statistical%20Analysis/Utils/) | Shared functions for calculating features and generating statistical plots. |
+| [Statistical Analysis/](Statistical%20Analysis/) | Plotting script for Figures 2–4. |
+| [Windowed/](Statistical%20Analysis/Windowed/) | Saved feature arrays, normalised signals and class labels. |
+| [Visualization_Plots/](Statistical%20Analysis/Visualization_Plots/) | Original plots for comparison. |
 | [readme-images/](readme-images/) | The three figures shown in this README. |
 
 ## 💡 Key Findings
