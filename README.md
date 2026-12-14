@@ -139,4 +139,6 @@ In Switzerland, the collaboration included Empa – Swiss Federal Laboratories f
 ## 📬 Code-related Contact
 
 **[Vigneashwara Pandiyan](https://github.com/vigneashpandiyan)**<br>
-Department of Mechanical and Materials Engineering, University of Turku, Finland
+Department of Mechanical and Materials Engineering, University of Turku, Finland<br>
+[vigneashwara.solairajapandiyan@utu.fi](mailto:vigneashwara.solairajapandiyan@utu.fi)<br>
+[Personal webpage](https://vigneashpandiyan.github.io/)
