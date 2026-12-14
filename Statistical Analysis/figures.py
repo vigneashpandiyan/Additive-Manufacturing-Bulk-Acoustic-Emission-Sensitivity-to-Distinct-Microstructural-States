@@ -1,7 +1,25 @@
-"""Recreate the archived plots associated with Figures 2–4.
+"""Recreate archived acoustic emission plots associated with Figures 2–4.
 
-These are historical plotting choices, not validated feature definitions.
-See README.md before interpreting the labels.
+Study: Bulk Acoustic Emission Indicators of Microstructure Evolution
+During LPBF Processing of Steel-Copper Mixture Structures
+Code contact: Vigneashwara Pandiyan (vigneashwara.solairajapandiyan@utu.fi)
+
+Run from the repository root: python "Statistical Analysis/figures.py"
+No command-line parameters. Requires NumPy, pandas, Matplotlib, SciPy
+and seaborn >= 0.13. Paths are relative to the script directory.
+
+Inputs in Windowed/ (same row order):
+    classspace_5000.npy: 1,498 integer labels (0 = 316L-50Cu, 1 = 316L-60Cu).
+    Featurespace_5000.npy: 1,498 x 26 time-domain feature matrix.
+    Feature_FFT_5000.npy: 1,498 x 10 spectral feature matrix.
+
+Outputs created or overwritten in Reproduced/:
+    RMS kdeplot Distribution.png (Figure 2)
+    Skewness violinplot.png (Figure 3)
+    Dumbbell_LOG10_delta.png (Figure 4)
+
+Historical labels differ from the extracted statistics and band widths.
+Figure 3 differs from the manuscript. See README.md before interpretation.
 """
 from pathlib import Path
 import warnings
@@ -21,7 +39,20 @@ COLORS = cm.rainbow([0.0, 1.0])
 
 
 def distributions(labels):
-    """Figures 2 and 3. Preserve the first N observations per mixture."""
+    """Plot the archived density and violin distributions for Figures 2 and 3.
+
+    Args:
+        labels (numpy.ndarray): One integer code (0 or 1) per row of
+            Featurespace_5000.npy. Both groups must be present. Each uses
+            its first N rows, where N is the smaller group size.
+
+    Returns:
+        None. Saves RMS kdeplot Distribution.png and Skewness violinplot.png
+        in the existing OUT directory and closes the figures.
+
+    The original columns 3 and 6 contain maximum plus absolute minimum
+    and sample variance, respectively, despite the RMS and skewness labels.
+    """
     features = np.load(DATA / "Featurespace_5000.npy")
     groups = [np.flatnonzero(labels == i) for i in range(2)]
     count = min(map(len, groups))
@@ -57,10 +88,27 @@ def distributions(labels):
 def dumbbell_with_delta(agg, class_a, class_b, band_order, title, save_path,
                         style_map, xscale="linear", grid_alpha=0.15,
                         line_color="0.55", delta_label="Δ (B − A)"):
-    """
-    Two-panel plot:
-      - Left: dumbbell A vs B
-      - Right: delta-only barh (B-A)
+    """Draw paired band summaries and a panel of signed differences.
+
+    Args:
+        agg (pandas.DataFrame): One row per material and band, with columns
+            Categorical, Band and Energy. Supply already aggregated values.
+        class_a (str): Reference material in Categorical.
+        class_b (str): Comparison material. Differences are B minus A.
+        band_order (sequence of str): Band labels from top to bottom.
+        title (str): Title above the paired points.
+        save_path (str or Path): Output file in an existing directory.
+        style_map (dict): Maps each material to marker and color entries.
+        xscale (str): Left axis scale, linear for precomputed log values.
+        grid_alpha (float): Left panel grid opacity from 0 to 1.
+        line_color (str): Matplotlib colour for the connecting lines.
+        delta_label (str): Difference axis and legend text.
+
+    Returns:
+        None. Saves the figure to save_path and closes it.
+
+    Raises:
+        ValueError: If either material is missing from the summary.
     """
 
     piv = (agg.pivot(index="Band", columns="Categorical", values="Energy")
@@ -164,7 +212,20 @@ def dumbbell_with_delta(agg, class_a, class_b, band_order, title, save_path,
 
 
 def energy(labels):
-    """Figure 4 uses a separate, seeded subsample for each mixture."""
+    """Compare median log-transformed spectral energy by band for Figure 4.
+
+    Args:
+        labels (numpy.ndarray): One integer code (0 or 1) per row of
+            Feature_FFT_5000.npy. Both groups must be present. Each is
+            sampled to the smaller group size with random seed 0.
+
+    Returns:
+        None. Saves Dumbbell_LOG10_delta.png in the existing OUT directory.
+
+    For each of the first five columns, compute median log10(x + 1e-6)
+    per group and subtract the 50Cu median from the 60Cu median.
+    The original 150 kHz labels are retained for the stored 125 kHz bands.
+    """
     values = np.load(DATA / "Feature_FFT_5000.npy")[:, :5]
     bands = [f"{i}-{i+150} kHz" for i in range(0, 750, 150)]
     count = np.bincount(labels).min()

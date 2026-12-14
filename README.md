@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB)
 ![Research](https://img.shields.io/badge/Research-Additive%20Manufacturing-orange)
 
-This repository contains acoustic emission (AE) recordings and Python scripts for signal processing, visualisation and statistical analysis of steel–copper mixtures fabricated by laser powder bed fusion (LPBF).
+This repository contains acoustic emission (AE) recordings, saved features and one Python script for plotting results from steel–copper mixtures fabricated by laser powder bed fusion (LPBF).
 
 ## 📄 Publication
 
@@ -34,7 +34,7 @@ We tested two powder mixtures, 316L–50Cu (label 0) with 50 wt.% 316L stainless
 
 ![LPBF process zone and acoustic detector mounted to the baseplate](readme-images/1.JPG)
 
-**Figure 1. Acoustic monitoring during laser powder bed fusion (LPBF).** The customised LPBF machine at the Paul Scherrer Institute (PSI) is shown with its vertical translation stage and process zone. The Vallen VS370-A3 sensor mounted beneath the build plate records structure-borne acoustic emissions during printing.
+**README Figure 1. Acoustic monitoring during laser powder bed fusion (LPBF).** The customised LPBF machine at the Paul Scherrer Institute (PSI) is shown with its vertical translation stage and process zone. The Vallen VS370-A3 sensor mounted beneath the build plate records structure-borne acoustic emissions during printing.
 
 ### Acoustic Emission Acquisition
 
@@ -48,7 +48,7 @@ The following two figures come from earlier studies of 316L–CuCrZr mixtures. T
 
 ![Three-dimensional specimen views with color scales](readme-images/2.jpg)
 
-**Figure 2. Ferrite distribution in as-built specimens.** Reconstructed and segmented X-ray tomograms show 316L mixtures containing (a) 40, (b) 50 and (c) 60 wt.% CuCrZr. Each row has its own colour scale for ferrite volume fraction (vol.%).
+**README Figure 2. Ferrite distribution in as-built specimens.** Reconstructed and segmented X-ray tomograms show 316L mixtures containing (a) 40, (b) 50 and (c) 60 wt.% CuCrZr. Each row has its own colour scale for ferrite volume fraction (vol.%).
 
 *Reproduced from S. Sumarli et al., ‘Operando phase mapping in multi-material laser powder bed fusion,’ Virtual and Physical Prototyping 19 (2024), e2429132.*
 
@@ -56,20 +56,32 @@ The following two figures come from earlier studies of 316L–CuCrZr mixtures. T
 
 ![Sample layout, depolarization image and depolarization versus CuCrZr content](readme-images/3.JPG)
 
-**Figure 3. Neutron depolarisation across 316L–CuCrZr compositions.** From left to right, the panels show the specimen layout, the polarisation contrast neutron image and the depolarisation curve. All specimens were printed on a SISMA MySINT 100 at 200 W and 600 mm/s. The dip near 70 wt.% CuCrZr indicates a higher fraction of magnetic ferrite.
+**README Figure 3. Neutron depolarisation across 316L–CuCrZr compositions.** From left to right, the panels show the specimen layout, the polarisation contrast neutron image and the depolarisation curve. All specimens were printed on a SISMA MySINT 100 at 200 W and 600 mm/s. The dip near 70 wt.% CuCrZr indicates a higher fraction of magnetic ferrite.
 
 *Reproduced from A. Baganis et al., ‘Phase formation and texture evolution in 316L-CuCrZr multi-material structures fabricated by laser powder bed fusion,’ Materials & Design (2025), 114358.*
 
 ## 📊 Signal Processing and Analysis
 
-[figures.py](Statistical%20Analysis/figures.py) recreates the repository plots associated with manuscript Figures 2–4 from the saved feature arrays. Run the following commands from the repository root.
+[figures.py](Statistical%20Analysis/figures.py) plots saved features for **manuscript Figures 2–4**. The three illustrations above use separate README numbering. The script starts from precomputed arrays. It does not segment raw recordings, extract features or analyse diffraction data.
+
+Run these commands from the repository root in a Python environment. The script takes no command-line arguments.
 
 ```sh
 python -m pip install numpy pandas matplotlib "seaborn>=0.13" scipy
 python "Statistical Analysis/figures.py"
 ```
 
-The script writes three PNGs to `Statistical Analysis/Reproduced/` and leaves the archived plots unchanged.
+The script reads three files from [Windowed/](Statistical%20Analysis/Windowed/). The 1,498 entries in `classspace_5000.npy` correspond to rows in both feature arrays. There are 782 records for 316L–50Cu and 716 for 316L–60Cu.
+
+| Manuscript figure | Input and function | PNG written to [Reproduced/](Statistical%20Analysis/Reproduced/) |
+|---|---|---|
+| 2 · Density | `Featurespace_5000.npy` (1,498 × 26), `distributions()` | `RMS kdeplot Distribution.png` |
+| 3 · Violin | `Featurespace_5000.npy` (1,498 × 26), `distributions()` | `Skewness violinplot.png` |
+| 4 · Band energy | `Feature_FFT_5000.npy` (1,498 × 10), `energy()` and `dumbbell_with_delta()` | `Dumbbell_LOG10_delta.png` |
+
+Figures 2 and 3 use the first 716 rows of each class. Figure 4 samples 716 rows per class without replacement using seed 0. Its bars show the median log energy for 60Cu minus that for 50Cu.
+
+Each run overwrites these three PNGs and leaves [the archived plots](Statistical%20Analysis/Visualization_Plots/) unchanged. The script issues a warning about the historical labels described below.
 
 > **Reproducibility note.** The script preserves the original plotting selections and labels for comparison. The following discrepancies need review before interpreting the plots.
 >
@@ -78,6 +90,8 @@ The script writes three PNGs to `Statistical Analysis/Reproduced/` and leaves th
 > - **Figure 4 (spectral energy).** The archived values match five 125 kHz bands from 0 to 625 kHz. The figure labels show five 150 kHz bands from 0 to 750 kHz. The original log transform adds 1e-6 to each value before taking the logarithm.
 
 ### Analysis Workflow
+
+The diagram summarises the full study. The plotting script covers the comparison of the two mixtures using saved features.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"lineColor":"#000000","fontSize":"20px"},"flowchart":{"rankSpacing":32,"nodeSpacing":18,"curve":"linear"}}}%%
@@ -110,6 +124,7 @@ flowchart LR
 | [Statistical Analysis/](Statistical%20Analysis/) | Plotting script for Figures 2–4. |
 | [Windowed/](Statistical%20Analysis/Windowed/) | Saved feature arrays, normalised signals and class labels. |
 | [Visualization_Plots/](Statistical%20Analysis/Visualization_Plots/) | Original plots for comparison. |
+| [Reproduced/](Statistical%20Analysis/Reproduced/) | Three plots generated by the current script. |
 | [readme-images/](readme-images/) | The three figures shown in this README. |
 
 ## 💡 Key Findings
@@ -120,7 +135,7 @@ The association between these measurements suggests that structure-borne AE can 
 
 ## 📚 Citation
 
-If you use these data, scripts or methods, please cite the associated article.
+If you use these data, the script or the methods, please cite the associated article.
 
 ```bibtex
 @article{BaganisPandiyan_JMRT,
