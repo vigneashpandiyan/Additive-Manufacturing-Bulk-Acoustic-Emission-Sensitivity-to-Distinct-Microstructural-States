@@ -68,7 +68,7 @@ The fast Fourier transform (FFT) shows how signal amplitude varies with frequenc
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"lineColor":"#000000","fontSize":"20px"},"flowchart":{"rankSpacing":32,"nodeSpacing":18,"curve":"linear"}}}%%
-flowchart RL
+flowchart LR
     A["Record AE<br/>during LPBF"] --> B["Isolate scan tracks<br/>using the laser trigger"]
     B --> C["Time-domain<br/>features"]
     B --> D["Frequency-domain<br/>features"]
