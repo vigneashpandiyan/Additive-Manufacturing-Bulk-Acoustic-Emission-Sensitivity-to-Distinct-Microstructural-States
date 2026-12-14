@@ -1,1 +1,142 @@
-# Additive-Manufacturing-Bulk-Acoustic-Emission-Sensitivity-to-Distinct-Microstructural-States
+# Bulk Acoustic Emission Indicators of Microstructure Evolution During LPBF Processing of Steel-Copper Mixture Structures
+
+![Publication accepted](https://img.shields.io/badge/Publication-Accepted-brightgreen)
+![Journal](https://img.shields.io/badge/Journal-JMRT-blue)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB)
+![Research](https://img.shields.io/badge/Research-Additive%20Manufacturing-orange)
+
+This repository contains acoustic emission (AE) recordings and Python scripts for signal processing, visualisation and statistical analysis of steel–copper mixtures fabricated by laser powder bed fusion (LPBF).
+
+## 📄 Publication
+
+The *Journal of Materials Research and Technology* (Elsevier) accepted this article on **14 December 2026**. DOI pending.
+
+Antonios Baganis, Vigneashwara Pandiyan, Efthymios Polatidis, Miroslav Smid, Michal Jambor, Jan Čapek, Shieren Sumarli, Florencia Malamud, Eliška Šiška Virágová, Matteo Busi, Ulrich Lienert, and Christian Leinenbach
+
+## 🔬 Research Overview
+
+Steel–copper structures combine the mechanical strength of stainless steel with the thermal and electrical conductivity of copper alloys. During LPBF, rapid solidification influences which phases form and how susceptible the material is to cracking.
+
+Can acoustic signals recorded during printing reveal differences in the resulting microstructure? We investigated this question by comparing the acoustic frequency distributions of two 316L stainless steel–CuCrZr powder mixtures with phase measurements from synchrotron diffraction.
+
+## 🎯 Research Objectives
+
+- Characterise the structure-borne acoustic signals produced by each mixture.
+- Extract time-domain and frequency-domain features from individual scan tracks.
+- Investigate how acoustic energy varies across frequency bands and how these differences relate to phase composition.
+- Evaluate the potential of AE for in-situ microstructure monitoring.
+
+## 🧪 Materials and Experimental Investigation
+
+### Experimental Setup
+
+We tested two powder mixtures, 316L–50Cu (label 0) with 50 wt.% 316L stainless steel and 50 wt.% CuCrZr, and 316L–60Cu (label 1) with 40 wt.% 316L stainless steel and 60 wt.% CuCrZr. The build plate has a dedicated sensor seat directly beneath the melt zone. A spring-loaded fixture maintains contact between the sensor and the plate as the temperature changes.
+
+![LPBF process zone and acoustic detector mounted to the baseplate](readme-images/1.JPG)
+
+**Figure 1. Acoustic monitoring during laser powder bed fusion (LPBF).** The customised LPBF machine at the Paul Scherrer Institute (PSI) is shown with its vertical translation stage and process zone. The Vallen VS370-A3 sensor mounted beneath the build plate records structure-borne acoustic emissions during printing.
+
+### Acoustic Emission Acquisition
+
+The Vallen VS370-A3 sensor has a nominal operating range of **70–650 kHz**. Signals were sampled at **1.5 MHz**. The laser trigger identified the intervals when the laser was active, allowing individual scan tracks to be isolated and excluding idle scanner motion and recoater movement.
+
+## 🔍 Microstructural Characterization
+
+The following two figures come from earlier studies of 316L–CuCrZr mixtures. They cover a wider range of compositions than the two mixtures in the acoustic dataset.
+
+### Ferrite Distribution in Steel–Copper Mixtures
+
+![Three-dimensional specimen views with color scales](readme-images/2.jpg)
+
+**Figure 2. Ferrite distribution in as-built specimens.** Reconstructed and segmented X-ray tomograms show 316L mixtures containing (a) 40, (b) 50 and (c) 60 wt.% CuCrZr. Each row has its own colour scale for ferrite volume fraction (vol.%).
+
+*Reproduced from S. Sumarli et al., ‘Operando phase mapping in multi-material laser powder bed fusion,’ Virtual and Physical Prototyping 19 (2024), e2429132.*
+
+### Neutron Depolarisation and Phase Evolution
+
+![Sample layout, depolarization image and depolarization versus CuCrZr content](readme-images/3.JPG)
+
+**Figure 3. Neutron depolarisation across 316L–CuCrZr compositions.** From left to right, the panels show the specimen layout, the polarisation contrast neutron image and the depolarisation curve. All specimens were printed on a SISMA MySINT 100 at 200 W and 600 mm/s. The dip near 70 wt.% CuCrZr indicates a higher fraction of magnetic ferrite.
+
+*Reproduced from A. Baganis et al., ‘Phase formation and texture evolution in 316L-CuCrZr multi-material structures fabricated by laser powder bed fusion,’ Materials & Design (2025), 114358.*
+
+## 📊 Signal Processing and Analysis
+
+The fast Fourier transform (FFT) shows how signal amplitude varies with frequency. The short-time Fourier transform (STFT) and wavelet transforms show how frequency content changes during a scan track. The scripts also generate waterfall plots and compare energy across frequency bands.
+
+### Analysis Workflow
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"lineColor":"#000000","fontSize":"20px"},"flowchart":{"rankSpacing":32,"nodeSpacing":18,"curve":"linear"}}}%%
+flowchart RL
+    A["Record AE<br/>during LPBF"] --> B["Isolate scan tracks<br/>using the laser trigger"]
+    B --> C["Time-domain<br/>features"]
+    B --> D["Frequency-domain<br/>features"]
+    B --> E["Time-frequency<br/>plots"]
+    C --> F["Compare the<br/>two mixtures"]
+    D --> F
+    E --> F
+    F --> G["Relate AE signals<br/>to ferrite fractions<br/>from diffraction"]
+
+    classDef level1 fill:#dbeafe,stroke:#2563eb,color:#000,font-size:20px,font-weight:bold
+    classDef level2 fill:#ccfbf1,stroke:#0d9488,color:#000,font-size:20px,font-weight:bold
+    classDef level3 fill:#fef3c7,stroke:#d97706,color:#000,font-size:20px,font-weight:bold
+    classDef level4 fill:#ffe4e6,stroke:#e11d48,color:#000,font-size:20px,font-weight:bold
+    classDef level5 fill:#ede9fe,stroke:#7c3aed,color:#000,font-size:20px,font-weight:bold
+    class A level1
+    class B level2
+    class C,D,E level3
+    class F level4
+    class G level5
+    linkStyle default stroke:#000000,stroke-width:3px
+```
+
+## 📁 Repository Structure
+
+| Folder | Contents |
+|---|---|
+| [Data/](Data/) | Acoustic emission waveforms and their material labels, stored as NumPy arrays. |
+| [Features/](Features/) | Python scripts for plotting frequency spectra, spectrograms, wavelet transforms and waterfall plots. |
+| [Features/Visualization/](Features/Visualization/) | Example plots for the 316L–50Cu and 316L–60Cu mixtures. |
+| [Statistical Analysis/](Statistical%20Analysis/) | Scripts for extracting time-domain and frequency-domain features, comparing energy across frequency bands and visualising results. |
+| [Statistical Analysis/Utils/](Statistical%20Analysis/Utils/) | Shared functions for calculating features and generating statistical plots. |
+| [readme-images/](readme-images/) | The three figures shown in this README. |
+
+## 💡 Key Findings
+
+The two mixtures produced distinct acoustic frequency distributions. Synchrotron diffraction confirmed a higher ferrite fraction in the mixture containing 60 wt.% CuCrZr than in the mixture containing 50 wt.% CuCrZr.
+
+The association between these measurements suggests that structure-borne AE can indicate microstructural differences during LPBF. Quantitative prediction of phase fractions across other compositions and processing conditions would require further validation.
+
+## 📚 Citation
+
+If you use these data, scripts or methods, please cite the associated article.
+
+```bibtex
+@article{BaganisPandiyan_JMRT,
+  title   = {Bulk Acoustic Emission Indicators of Microstructure
+             Evolution During {LPBF} Processing of Steel-Copper
+             Mixture Structures},
+  author  = {Baganis, Antonios and Pandiyan, Vigneashwara and
+             Polatidis, Efthymios and Smid, Miroslav and
+             Jambor, Michal and Čapek, Jan and Sumarli, Shieren and
+             Malamud, Florencia and Virágová, Eliška Šiška and
+             Busi, Matteo and Lienert, Ulrich and Leinenbach, Christian},
+  journal = {Journal of Materials Research and Technology},
+  note    = {Accepted for publication on 14 December 2026}
+}
+```
+
+## 📖 Related Publications
+
+1. S. Sumarli et al. (2024). **Operando phase mapping in multi-material laser powder bed fusion.** *Virtual and Physical Prototyping*, 19(1), e2429132. [DOI 10.1080/17452759.2024.2429132](https://doi.org/10.1080/17452759.2024.2429132)
+2. A. Baganis et al. (2025). **Phase formation and texture evolution in 316L-CuCrZr multi-material structures fabricated by laser powder bed fusion.** *Materials & Design*, 256, 114358. [DOI 10.1016/j.matdes.2025.114358](https://doi.org/10.1016/j.matdes.2025.114358)
+
+## 🏛️ Collaborating Institutions
+
+In Switzerland, the collaboration included Empa – Swiss Federal Laboratories for Materials Science and Technology, the Paul Scherrer Institute (PSI) and École Polytechnique Fédérale de Lausanne (EPFL). Partners in the Czech Republic included the Institute of Physics of Materials of the Czech Academy of Sciences, Brno University of Technology, Charles University and Thermo Fisher Scientific. The University of Turku (Finland), the University of Patras (Greece) and Deutsches Elektronen-Synchrotron (DESY, Germany) also participated.
+
+## 📬 Code-related Contact
+
+**[Vigneashwara Pandiyan](https://github.com/vigneashpandiyan)**<br>
+Department of Mechanical and Materials Engineering, University of Turku, Finland
